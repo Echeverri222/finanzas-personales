@@ -103,14 +103,14 @@ module.exports = {
           8: "hsl(var(--chart-8) / <alpha-value>)",
         },
       },
-      // --font-inter is provided by next/font/google in pages/_app.js, which
+      // --font-inter is provided by next/font/local in pages/_app.js, which
       // also puts the class that defines it on the app wrapper. The fallback
       // chain matters: it is what renders during `display: swap`.
       fontFamily: {
         display: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         sans: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         // For money and dates only -- see components/money/Amount.tsx. Supplied
-        // by next/font/google as --font-mono in pages/_app.js, same wiring as
+        // by next/font/local as --font-mono in pages/_app.js, same wiring as
         // --font-inter. The fallback chain is what renders during `swap`, and
         // every entry in it is metrically monospaced, so amounts never reflow
         // out of column alignment while the webfont loads.

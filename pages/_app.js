@@ -1,5 +1,5 @@
 import '../styles/globals.css';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import { SWRConfig } from 'swr';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
@@ -11,13 +11,18 @@ import ErrorBoundary from '../components/ErrorBoundary';
 import { ConfirmProvider } from '../components/feedback/ConfirmProvider';
 import { SWR_CONFIG } from '../lib/swr';
 
-// Self-hosted at build time, replacing the render-blocking Google Fonts <link>
-// that used to sit in _document. `variable` exposes it as --font-inter, which
+// Font files live in the repo (styles/fonts/, latin subset, variable weight,
+// SIL OFL licenses alongside). next/font/google downloaded them on every
+// build, and a malformed reply from Google Fonts failed a Vercel deploy;
+// the build no longer needs the network for this.
+//
+// `variable` exposes it as --font-inter, which
 // tailwind.config.js maps onto fontFamily.sans/display -- both halves are
 // required, and styles/globals.css must not hardcode 'Inter' any more or it
 // would keep asking for a web font that is no longer requested.
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../styles/fonts/inter-latin.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
@@ -28,13 +33,15 @@ const inter = Inter({
 // that does not align vertically is genuinely harder to scan. A true monospace
 // gets that plus a deliberate "this is a figure, not prose" signal.
 //
-// Only the weights Amount.tsx actually uses are requested; asking for the full
-// range would pull four more font files for nothing.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+// Amount.tsx uses weights 500-700, all served by this one variable file.
+// No metric-adjusted fallback: the default one is Arial, and a proportional
+// stand-in for a monospace face would shift columns more, not less.
+const jetbrainsMono = localFont({
+  src: '../styles/fonts/jetbrains-mono-latin.woff2',
+  weight: '500 700',
   variable: '--font-mono',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 function AppContent({ Component, pageProps }) {

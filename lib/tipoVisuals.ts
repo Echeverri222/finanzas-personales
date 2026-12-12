@@ -48,7 +48,7 @@ export interface TipoVisual {
   sign: "+" | "-" | "";
 }
 
-export const TIPO_VISUALS = {
+const TIPO_VISUALS = {
   ingreso: {
     label: "Ingreso",
     labelPlural: "Ingresos",

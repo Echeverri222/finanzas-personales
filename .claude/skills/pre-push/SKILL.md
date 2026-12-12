@@ -1,6 +1,6 @@
 ---
 name: pre-push
-description: Safety gate for finanzas-personales before any `git push`, PR merge, Vercel deploy (staging or prod), or Supabase migration push. Use it whenever the user says push, ship, deploy, merge, release, "is this safe to push", or before Claude itself proposes a push/deploy. Runs scripts/pre-push-check.sh (Node 20, branch, leftovers, secrets, migrations, typecheck, lint, tests, build) and walks the staging-first migration and bundle-isolation checks, ending in a go/no-go.
+description: Safety gate for finanzas-personales before any `git push`, PR merge, Vercel deploy (staging or prod), or Supabase migration push. Use it whenever the user says push, ship, deploy, merge, release, "is this safe to push", or before Claude itself proposes a push/deploy. Runs scripts/pre-push-check.sh (Node from .nvmrc, branch, leftovers, secrets, migrations, typecheck, lint, tests, build) and walks the staging-first migration and bundle-isolation checks, ending in a go/no-go.
 ---
 
 # Pre-push gate
@@ -19,7 +19,7 @@ It prints a PASS / WARN / FAIL / SKIP table and exits 1 on any FAIL. What it che
 
 | Area | FAIL when | WARN when |
 |---|---|---|
-| Node | not v20 (it prepends `~/.nvm/versions/node/v20.20.2/bin`) | |
+| Node | not the major in `.nvmrc` (it prepends the newest matching `~/.nvm/versions/node/v<major>.*/bin`) | |
 | Branch | target is `main` without `ALLOW_MAIN_PUSH=1` | working tree dirty |
 | Leftovers | `supabase/migrations/*_staging_data_sync.sql` exists (real financial data); `supabase/.temp/project-ref` is **prod**; a tracked `.env*` holds key-like vars | `supabase/.temp` exists (breaks local `supabase start`); a tracked `.env*` with only public values |
 | Secrets (added lines vs upstream, + untracked files) | JWT-looking token, `sb_secret_`, private key, service_role key value, `NEXT_PUBLIC_*KEY/SECRET/TOKEN` other than the Supabase anon key/URL | `service_role` mentioned outside SQL grants |

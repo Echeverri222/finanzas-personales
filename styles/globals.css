@@ -158,7 +158,7 @@ html,
 body {
   padding: 0;
   margin: 0;
-  /* Deliberately does NOT name Inter. Inter arrives via next/font/google as
+  /* Deliberately does NOT name Inter. Inter arrives via next/font/local as
      --font-inter, applied through Tailwind's font-sans on the app wrapper in
      _app.js. This rule is only the pre-hydration / outside-the-wrapper
      fallback, so naming 'Inter' here would request a web font nothing loads

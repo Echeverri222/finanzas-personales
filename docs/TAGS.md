@@ -4,11 +4,9 @@ Las etiquetas permiten describir mejor los movimientos (ej. trabajo, vacaciones,
 
 ## Base de datos
 
-Ejecuta la migración en Supabase SQL Editor:
-
-```
-supabase/migrations/002_tags.sql
-```
+Las tablas ya forman parte del esquema versionado (`supabase/migrations/`), así que
+`npm run db:reset` las crea en local. El SQL original, que se corrió a mano en
+producción, se conserva como referencia en `supabase/legacy_manual_migrations/002_tags.sql`.
 
 Crea:
 - **tags**: id, usuario_id, nombre

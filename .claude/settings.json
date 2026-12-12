@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "Bash(npm run test:*)",
+      "Bash(npm run build)",
+      "Bash(npm run prepush)",
+      "Bash(npm run prepush -- --quick)",
+      "Bash(npm run db:status)",
+      "Bash(npm run db:types:check)",
+      "Bash(npm ci)",
+      "Bash(npm outdated)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./.env.production.local)",
+      "Bash(git push origin main)",
+      "Bash(git push --force:*)",
+      "Bash(supabase db push:*)",
+      "Bash(npm run db:restore-prod)"
+    ]
+  }
+}

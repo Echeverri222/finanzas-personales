@@ -36,5 +36,3 @@ export const MONTHS_FULL: readonly { value: string; label: string }[] = [
   { value: '8', label: 'Septiembre' }, { value: '9', label: 'Octubre' },
   { value: '10', label: 'Noviembre' }, { value: '11', label: 'Diciembre' }
 ];
-
-export const WEEKDAY_LABELS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] as const;

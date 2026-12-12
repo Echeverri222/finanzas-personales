@@ -24,8 +24,6 @@ export const TIPO = {
   PRESTAMO: 'prestamo',
 } as const satisfies Record<Uppercase<TipoCategoria>, TipoCategoria>;
 
-export const TIPO_VALUES = Object.values(TIPO) as readonly TipoCategoria[];
-
 /**
  * Currency formatting defaults.
  *

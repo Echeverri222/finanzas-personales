@@ -26,8 +26,12 @@ done
 
 cd "$(dirname "$0")/.."
 
-NVM_NODE="$HOME/.nvm/versions/node/v20.20.2/bin"
-if [[ -d "$NVM_NODE" ]]; then export PATH="$NVM_NODE:$PATH"; fi
+# The Node major lives in .nvmrc (and package.json "engines", which Vercel
+# reads). Prefer the newest nvm install of that major: the interactive shell
+# here does not load nvm, so a bare `node` is usually Homebrew's, a newer major.
+NODE_MAJOR="$(tr -dc '0-9' <.nvmrc)"
+NVM_NODE="$(ls -d "$HOME/.nvm/versions/node/v${NODE_MAJOR}."*/bin 2>/dev/null | sort -V | tail -n 1 || true)"
+if [[ -n "$NVM_NODE" ]]; then export PATH="$NVM_NODE:$PATH"; fi
 
 LOG_DIR="$(mktemp -d "${TMPDIR:-/tmp}/prepush.XXXXXX")"
 ROWS=()
@@ -66,10 +70,10 @@ echo "==> Pre-push checks"
 
 # --- Node ---------------------------------------------------------------
 NODE_V="$(node -v 2>/dev/null || echo none)"
-if [[ "$NODE_V" == v20.* ]]; then
-  row PASS "Node 20" "$NODE_V"
+if [[ "$NODE_V" == "v${NODE_MAJOR}."* ]]; then
+  row PASS "Node $NODE_MAJOR" "$NODE_V"
 else
-  row FAIL "Node 20" "got $NODE_V; Next 14 misbehaves on newer Node (install v20.20.2 via nvm)"
+  row FAIL "Node $NODE_MAJOR" "got $NODE_V; install it with: nvm install $NODE_MAJOR"
 fi
 
 # --- Branch -------------------------------------------------------------
@@ -192,7 +196,7 @@ fi
 # --- Build pipeline -----------------------------------------------------
 NOTE_DATALESS=""
 if [[ ! -d node_modules ]]; then
-  row FAIL "node_modules" "missing -- run npm ci (on Node 20)"
+  row FAIL "node_modules" "missing -- run npm ci (on Node $NODE_MAJOR)"
   SKIP_HEAVY=1
 elif [[ -n "$(find node_modules -flags +dataless -print -quit 2>/dev/null || true)" ]]; then
   row FAIL "node_modules readable" "files are iCloud-evicted (dataless); tsc/build would hang forever"

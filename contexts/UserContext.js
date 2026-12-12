@@ -29,7 +29,6 @@ export const UserProvider = ({ children }) => {
 
       if (error && error.code === 'PGRST116') {
         // User profile doesn't exist, create it
-        console.log('User profile not found, creating new profile...');
         await createUserProfile();
       } else if (error) {
         throw error;
@@ -60,7 +59,6 @@ export const UserProvider = ({ children }) => {
 
       if (error) throw error;
       setUserProfile(data);
-      console.log('User profile created successfully:', data);
     } catch (error) {
       console.error('Error creating user profile:', error);
       setUserProfile(null);

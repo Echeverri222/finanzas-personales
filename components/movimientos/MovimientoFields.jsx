@@ -21,7 +21,7 @@ const GRUPOS = [
   { tipo: TIPO.PRESTAMO, label: 'Préstamos' },
 ];
 
-export function esCategoriaDeSalida(tiposMovimiento, idTipo) {
+function esCategoriaDeSalida(tiposMovimiento, idTipo) {
   const categoria = (tiposMovimiento || []).find((t) => String(t.id) === String(idTipo));
   return TIPOS_DE_SALIDA.includes(categoria?.tipo);
 }

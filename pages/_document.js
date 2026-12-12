@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html lang="es" suppressHydrationWarning>
       <Head>
-        {/* Inter is self-hosted via next/font/google in _app.js; the
+        {/* Inter is self-hosted via next/font/local in _app.js; the
             render-blocking <link> to fonts.googleapis.com that used to live
             here is gone on purpose. */}
 
